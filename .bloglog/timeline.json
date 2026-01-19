@@ -18,6 +18,19 @@
       "timestamp": "2026-01-19T22:35:07.475Z",
       "type": "win",
       "content": "File open/save operations working - open, create, save, reopen all functional"
+    },
+    {
+      "id": "34a626d4-097a-4db9-a9f4-edd7565000b6",
+      "timestamp": "2026-01-19T22:35:29.049Z",
+      "type": "commit",
+      "message": "Implement file open/save with Tauri plugins (fs, dialog, cli)",
+      "gitHash": "dd3ee35f6967470429e1962b1af431ec11628614"
+    },
+    {
+      "id": "199b7440-a517-43c2-bd93-9341d678043d",
+      "timestamp": "2026-01-19T22:42:48.030Z",
+      "type": "win",
+      "content": "View modes working - raw, split, preview with Ctrl+E toggle and markdown rendering"
     }
   ]
 }

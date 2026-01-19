@@ -4,12 +4,14 @@ interface KeyboardShortcutHandlers {
   onSave: () => void;
   onOpen: () => void;
   onNew: () => void;
+  onToggleView: () => void;
 }
 
 export function useKeyboardShortcuts({
   onSave,
   onOpen,
   onNew,
+  onToggleView,
 }: KeyboardShortcutHandlers) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -27,11 +29,15 @@ export function useKeyboardShortcuts({
             e.preventDefault();
             onNew();
             break;
+          case 'e':
+            e.preventDefault();
+            onToggleView();
+            break;
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onSave, onOpen, onNew]);
+  }, [onSave, onOpen, onNew, onToggleView]);
 }

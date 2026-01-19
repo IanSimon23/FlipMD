@@ -1,14 +1,27 @@
+import { useState, useCallback } from 'react';
 import { useFileOperations } from './hooks/useFileOperations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { MarkdownPreview } from './components/MarkdownPreview';
+import type { ViewMode } from './types';
 import './App.css';
 
 function App() {
   const { fileState, updateContent, openFile, saveFile, newFile } = useFileOperations();
+  const [viewMode, setViewMode] = useState<ViewMode>('split');
+
+  const cycleViewMode = useCallback(() => {
+    setViewMode(prev => {
+      if (prev === 'raw') return 'split';
+      if (prev === 'split') return 'rendered';
+      return 'raw';
+    });
+  }, []);
 
   useKeyboardShortcuts({
     onSave: saveFile,
     onOpen: () => openFile(),
     onNew: newFile,
+    onToggleView: cycleViewMode,
   });
 
   const fileName = fileState.path
@@ -16,21 +29,55 @@ function App() {
     : 'Untitled';
   const title = fileState.isDirty ? `* ${fileName}` : fileName;
 
+  const showEditor = viewMode === 'raw' || viewMode === 'split';
+  const showPreview = viewMode === 'rendered' || viewMode === 'split';
+
   return (
     <div className="app">
       <div className="toolbar">
         <button onClick={newFile} title="New (Ctrl+N)">New</button>
         <button onClick={() => openFile()} title="Open (Ctrl+O)">Open</button>
         <button onClick={saveFile} title="Save (Ctrl+S)">Save</button>
+        <div className="toolbar-separator" />
+        <div className="view-toggle">
+          <button
+            onClick={() => setViewMode('raw')}
+            className={viewMode === 'raw' ? 'active' : ''}
+            title="Raw view (Ctrl+E)"
+          >
+            Raw
+          </button>
+          <button
+            onClick={() => setViewMode('split')}
+            className={viewMode === 'split' ? 'active' : ''}
+            title="Split view (Ctrl+E)"
+          >
+            Split
+          </button>
+          <button
+            onClick={() => setViewMode('rendered')}
+            className={viewMode === 'rendered' ? 'active' : ''}
+            title="Preview view (Ctrl+E)"
+          >
+            Preview
+          </button>
+        </div>
         <span className="file-name">{title}</span>
       </div>
-      <textarea
-        className="editor"
-        value={fileState.content}
-        onChange={(e) => updateContent(e.target.value)}
-        placeholder="Start typing markdown..."
-        spellCheck={false}
-      />
+      <div className={`content ${viewMode}`}>
+        {showEditor && (
+          <textarea
+            className="editor"
+            value={fileState.content}
+            onChange={(e) => updateContent(e.target.value)}
+            placeholder="Start typing markdown..."
+            spellCheck={false}
+          />
+        )}
+        {showPreview && (
+          <MarkdownPreview content={fileState.content} />
+        )}
+      </div>
     </div>
   );
 }

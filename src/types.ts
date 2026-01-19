@@ -11,3 +11,5 @@ export const initialFileState: FileState = {
   originalContent: '',
   isDirty: false,
 };
+
+export type ViewMode = 'raw' | 'rendered' | 'split';
