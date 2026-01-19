@@ -1,35 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useFileOperations } from './hooks/useFileOperations';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { fileState, updateContent, openFile, saveFile, newFile } = useFileOperations();
+
+  useKeyboardShortcuts({
+    onSave: saveFile,
+    onOpen: () => openFile(),
+    onNew: newFile,
+  });
+
+  const fileName = fileState.path
+    ? fileState.path.split(/[/\\]/).pop()
+    : 'Untitled';
+  const title = fileState.isDirty ? `* ${fileName}` : fileName;
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app">
+      <div className="toolbar">
+        <button onClick={newFile} title="New (Ctrl+N)">New</button>
+        <button onClick={() => openFile()} title="Open (Ctrl+O)">Open</button>
+        <button onClick={saveFile} title="Save (Ctrl+S)">Save</button>
+        <span className="file-name">{title}</span>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      <textarea
+        className="editor"
+        value={fileState.content}
+        onChange={(e) => updateContent(e.target.value)}
+        placeholder="Start typing markdown..."
+        spellCheck={false}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;

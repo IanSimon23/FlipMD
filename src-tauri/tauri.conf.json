@@ -3,6 +3,17 @@
   "productName": "FlipMD",
   "version": "0.1.0",
   "identifier": "com.flipmd.app",
+  "plugins": {
+    "cli": {
+      "args": [
+        {
+          "name": "file",
+          "index": 1,
+          "takesValue": true
+        }
+      ]
+    }
+  },
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
