@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useFileOperations } from './hooks/useFileOperations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { MarkdownPreview } from './components/MarkdownPreview';
@@ -8,6 +8,7 @@ import './App.css';
 function App() {
   const { fileState, updateContent, openFile, saveFile, newFile } = useFileOperations();
   const [viewMode, setViewMode] = useState<ViewMode>('split');
+  const [autoSave, setAutoSave] = useState(true);
 
   const cycleViewMode = useCallback(() => {
     setViewMode(prev => {
@@ -16,6 +17,18 @@ function App() {
       return 'raw';
     });
   }, []);
+
+  // Auto-save on window blur
+  useEffect(() => {
+    const handleBlur = () => {
+      if (autoSave && fileState.isDirty && fileState.path) {
+        saveFile();
+      }
+    };
+
+    window.addEventListener('blur', handleBlur);
+    return () => window.removeEventListener('blur', handleBlur);
+  }, [autoSave, fileState.isDirty, fileState.path, saveFile]);
 
   useKeyboardShortcuts({
     onSave: saveFile,
@@ -62,6 +75,15 @@ function App() {
             Preview
           </button>
         </div>
+        <div className="toolbar-separator" />
+        <label className="auto-save-toggle" title="Auto-save when window loses focus">
+          <input
+            type="checkbox"
+            checked={autoSave}
+            onChange={(e) => setAutoSave(e.target.checked)}
+          />
+          Auto-save
+        </label>
         <span className="file-name">{title}</span>
       </div>
       <div className={`content ${viewMode}`}>

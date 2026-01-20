@@ -66,6 +66,20 @@
   border-color: #0066cc;
 }
 
+.auto-save-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auto-save-toggle input {
+  cursor: pointer;
+}
+
 .file-name {
   margin-left: auto;
   font-size: 14px;

@@ -31,6 +31,19 @@
       "timestamp": "2026-01-19T22:42:48.030Z",
       "type": "win",
       "content": "View modes working - raw, split, preview with Ctrl+E toggle and markdown rendering"
+    },
+    {
+      "id": "cba1282f-6794-4549-bf04-67c5ef1c521f",
+      "timestamp": "2026-01-19T22:42:59.477Z",
+      "type": "commit",
+      "message": "Add view modes (raw/split/preview) with markdown rendering via marked.js",
+      "gitHash": "0763fe99d128e739dfd5c8aeab9e320bb89cef4e"
+    },
+    {
+      "id": "944f9849-e4f2-4ec1-b893-9841e4b8591b",
+      "timestamp": "2026-01-20T16:39:23.619Z",
+      "type": "win",
+      "content": "Auto-save on focus loss with toolbar toggle"
     }
   ]
 }
