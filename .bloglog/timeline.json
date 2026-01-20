@@ -96,6 +96,13 @@
       "timestamp": "2026-01-20T17:55:56.297Z",
       "type": "win",
       "content": "Double-click .md files now opens them in FlipMD correctly"
+    },
+    {
+      "id": "174d99f9-4e47-4677-ad9a-11111936d9d8",
+      "timestamp": "2026-01-20T17:56:10.858Z",
+      "type": "commit",
+      "message": "Fix CLI file open timing - frontend now requests initial file on mount",
+      "gitHash": "103223ac45942a8445bad59c105f532a7da78aa4"
     }
   ]
 }

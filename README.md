@@ -1,73 +1,105 @@
-# React + TypeScript + Vite
+# FlipMD
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight, dual-view markdown editor for Windows that lets you flip between raw markdown and rendered preview.
 
-Currently, two official plugins are available:
+![FlipMD Screenshot](docs/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Three view modes**: Raw editor, rendered preview, or split view
+- **Live preview**: See your markdown rendered as you type
+- **Syntax highlighting**: CodeMirror-powered editor with markdown highlighting
+- **Line numbers**: Easy navigation in large documents
+- **Scroll sync**: Editor and preview scroll together in split view
+- **Auto-save**: Optionally saves when the window loses focus
+- **Windows integration**: Set as default .md file handler
+- **Keyboard shortcuts**: Ctrl+S (save), Ctrl+O (open), Ctrl+N (new), Ctrl+E (cycle views)
+- **Tiny footprint**: ~2.5MB executable
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
 
-## Expanding the ESLint configuration
+### Download Release
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Download the latest release from the [Releases](../../releases) page:
+- `FlipMD_x.x.x_x64-setup.exe` - NSIS installer (recommended)
+- `FlipMD_x.x.x_x64_en-US.msi` - MSI installer
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Build from Source
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+#### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) (v18+)
+- [Rust](https://rustup.rs/) (install via rustup)
+- Windows 10/11 (for building the Windows app)
+
+#### Build Steps
+
+```powershell
+# Clone the repository
+git clone https://github.com/yourusername/FlipMD.git
+cd FlipMD
+
+# Install dependencies
+npm install
+
+# Development mode (hot reload)
+npm run tauri:dev
+
+# Build release executable
+npm run tauri:build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The built executable will be at:
+- `src-tauri/target/release/FlipMD.exe` (standalone)
+- `src-tauri/target/release/bundle/nsis/FlipMD_x.x.x_x64-setup.exe` (installer)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+#### Building on WSL
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+If you're developing in WSL, note that:
+- `npm run tauri:dev` works in WSL for development
+- For Windows release builds, run `npm run tauri:build` from **Windows PowerShell**, not WSL
+- You need Rust installed on both WSL (for dev) and Windows (for release builds)
+
+## Usage
+
+### Opening Files
+
+- **File picker**: Click "Open" or press `Ctrl+O`
+- **Double-click**: Set FlipMD as default handler, then double-click any `.md` file
+- **Command line**: `FlipMD.exe path/to/file.md`
+
+### View Modes
+
+- **Raw**: Full-width editor with syntax highlighting
+- **Split**: Editor on left, preview on right (default)
+- **Preview**: Full-width rendered markdown
+
+Toggle with the toolbar buttons or `Ctrl+E` to cycle through modes.
+
+### Settings
+
+- **Auto-save**: Toggle in toolbar. When enabled, saves automatically when window loses focus (only for files that have been saved before)
+- **Set as default**: Click "Set as default" to register FlipMD as the Windows default handler for `.md` files
+
+## Tech Stack
+
+- **[Tauri](https://tauri.app/)**: Rust-based framework for lightweight desktop apps
+- **[React](https://react.dev/)**: UI framework
+- **[CodeMirror](https://codemirror.net/)**: Code editor with markdown support
+- **[marked](https://marked.js.org/)**: Markdown parser
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+N` | New file |
+| `Ctrl+O` | Open file |
+| `Ctrl+S` | Save file |
+| `Ctrl+E` | Cycle view modes |
+| `Ctrl+Z` | Undo |
+| `Ctrl+Y` | Redo |
+| `Ctrl+F` | Find |
+
+## License
+
+MIT

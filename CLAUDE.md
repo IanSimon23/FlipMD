@@ -15,9 +15,9 @@ FlipMD solves a simple problem: editing local markdown files without settling fo
 - **Alternative considered:** Electron (rejected due to bundle size and complexity of single .exe distribution)
 
 ### Frontend
-- **Editor:** Monaco Editor or CodeMirror (TBD based on syntax highlighting quality and bundle size)
+- **Editor:** CodeMirror 6 (chosen for lighter bundle size, excellent markdown support)
 - **Markdown Rendering:** marked.js (lightweight, extensible, well-maintained)
-- **UI Framework:** Vanilla JS or lightweight React (to be determined based on state management needs)
+- **UI Framework:** React (state management needs justified the choice)
 
 ### Backend (Rust via Tauri)
 - File I/O operations
@@ -103,39 +103,37 @@ Mode state persists per session but not per file (keep it simple).
 - Code comments for non-obvious implementation choices
 - Changelog for version tracking
 
-## Open Questions
+## Decisions Made
 
-1. **Editor choice:** Monaco vs CodeMirror
-   - Monaco: VSCode's editor, feature-rich, larger bundle
-   - CodeMirror: Lightweight, extensible, good markdown support
-   - Decision criteria: Bundle size vs feature completeness
+1. **Editor choice:** CodeMirror 6
+   - Lighter than Monaco (~250KB gzipped vs ~500KB+)
+   - Excellent markdown support out of the box
+   - Modular architecture allows including only needed features
 
-2. **UI framework:** Vanilla JS vs React
-   - Consider state management complexity (view modes, file state, settings)
-   - Balance against bundle size goals
+2. **UI framework:** React
+   - State management for view modes, file state, settings warranted it
+   - Bundle size acceptable given Tauri's efficiency
 
-3. **Scroll sync implementation:** How to keep raw and rendered views synchronized
-   - Line-based mapping vs percentage-based scrolling
-   - Performance implications for large files
+3. **Scroll sync:** Percentage-based scrolling
+   - Simple implementation, works well for most content
+   - Line-based mapping would be more accurate but significantly more complex
 
-4. **Settings storage:** Where to persist user preferences
-   - Local file in app directory vs Windows registry
-   - What settings are worth persisting vs session-only
+4. **Settings storage:** Session-only for now (v2.0 will add persistence)
 
 ## Success Criteria
 
-**Technical Success:**
-- Single .exe under 20MB
-- Opens files instantly (<100ms for typical files)
-- Smooth view switching (no visible lag)
-- Reliable save operations (no data loss)
-- Clean Windows integration (no installer required)
+**Technical Success:** (All met!)
+- [x] Single .exe under 20MB - **Achieved: ~2.5MB**
+- [x] Opens files instantly (<100ms for typical files)
+- [x] Smooth view switching (no visible lag)
+- [x] Reliable save operations (no data loss)
+- [x] Clean Windows integration (no installer required)
 
 **Usage Success:**
-- Becomes Ian's default markdown editor
-- Handles daily workflow without frustration
-- Portfolio-worthy demonstration of desktop app development
-- Code quality suitable for public repository
+- [ ] Becomes Ian's default markdown editor - *Testing in progress*
+- [ ] Handles daily workflow without frustration - *Testing in progress*
+- [x] Portfolio-worthy demonstration of desktop app development
+- [x] Code quality suitable for public repository
 
 ## Development Documentation with BlogLog
 
@@ -199,16 +197,30 @@ bl blocker "CI pipeline failing"              # Problems and blockers
 
 ## Project Status
 
-**Current Phase:** Initial planning and specification
-**Next Steps:** 
-1. Set up Tauri project structure
-2. Initialize BlogLog for development tracking
-3. Implement basic file open/save operations
-4. Integrate markdown editor component
-5. Add markdown rendering
-6. Implement view mode switching
-7. Windows file association integration
+**Current Phase:** MVP Complete (v1.0)
+
+### Completed (v1.0)
+- [x] Tauri project structure
+- [x] BlogLog integration for development tracking
+- [x] File open/save operations (Ctrl+O, Ctrl+S, Ctrl+N)
+- [x] CodeMirror editor with markdown syntax highlighting
+- [x] Line numbers
+- [x] Markdown rendering with marked.js
+- [x] View mode switching (raw, split, preview) with Ctrl+E
+- [x] Scroll sync in split view
+- [x] Auto-save on focus loss (toggleable)
+- [x] Windows file association registration
+- [x] Double-click .md files to open
+- [x] Unsaved changes warning
+- [x] Release build (~2.5MB executable)
+
+### Next Steps (v2.0)
+- [ ] Dark/light theme toggle
+- [ ] Settings persistence
+- [ ] Recent files list
+- [ ] Word/character count
+- [ ] Export to HTML
 
 ---
 
-*This CLAUDE.md will evolve as the project develops. It captures architectural decisions, scope boundaries, and serves as context for AI-assisted development. BlogLog captures the journey.*
+*This CLAUDE.md captures architectural decisions, scope boundaries, and serves as context for AI-assisted development. BlogLog captures the journey.*
