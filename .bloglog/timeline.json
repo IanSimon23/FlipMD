@@ -110,6 +110,13 @@
       "type": "commit",
       "message": "Update documentation - README, CLAUDE.md for MVP completion",
       "gitHash": "26f3aa05e3ae4bc8030c111b94a30812718e611d"
+    },
+    {
+      "id": "0b40c570-2085-49ee-9d39-41a26ec99df0",
+      "timestamp": "2026-01-20T18:00:44.037Z",
+      "type": "commit",
+      "message": "Update README with correct GitHub URL",
+      "gitHash": "02ff199806a8e14dbdc7b9a4f59596feccef7c93"
     }
   ]
 }
