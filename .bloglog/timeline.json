@@ -44,6 +44,19 @@
       "timestamp": "2026-01-20T16:39:23.619Z",
       "type": "win",
       "content": "Auto-save on focus loss with toolbar toggle"
+    },
+    {
+      "id": "194cd407-1318-4a6f-8c51-accef1859319",
+      "timestamp": "2026-01-20T16:39:38.235Z",
+      "type": "commit",
+      "message": "Add auto-save on window blur with toggle in toolbar",
+      "gitHash": "bc9cb9e4cb17a7668f8477cbb93bf8089abe5094"
+    },
+    {
+      "id": "12dce764-4ae3-40b0-a14a-f77fd07838dd",
+      "timestamp": "2026-01-20T16:44:40.564Z",
+      "type": "win",
+      "content": "CodeMirror integrated - line numbers, syntax highlighting, search, undo/redo"
     }
   ]
 }

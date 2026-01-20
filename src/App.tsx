@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useFileOperations } from './hooks/useFileOperations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { Editor } from './components/Editor';
 import { MarkdownPreview } from './components/MarkdownPreview';
 import type { ViewMode } from './types';
 import './App.css';
@@ -88,12 +89,9 @@ function App() {
       </div>
       <div className={`content ${viewMode}`}>
         {showEditor && (
-          <textarea
-            className="editor"
-            value={fileState.content}
-            onChange={(e) => updateContent(e.target.value)}
-            placeholder="Start typing markdown..."
-            spellCheck={false}
+          <Editor
+            content={fileState.content}
+            onChange={updateContent}
           />
         )}
         {showPreview && (
