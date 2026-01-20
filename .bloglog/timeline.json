@@ -103,6 +103,13 @@
       "type": "commit",
       "message": "Fix CLI file open timing - frontend now requests initial file on mount",
       "gitHash": "103223ac45942a8445bad59c105f532a7da78aa4"
+    },
+    {
+      "id": "96f4bf2d-82e9-4945-b419-0b3e39ccc8d2",
+      "timestamp": "2026-01-20T17:59:18.282Z",
+      "type": "commit",
+      "message": "Update documentation - README, CLAUDE.md for MVP completion",
+      "gitHash": "26f3aa05e3ae4bc8030c111b94a30812718e611d"
     }
   ]
 }

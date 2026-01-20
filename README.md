@@ -36,7 +36,7 @@ Download the latest release from the [Releases](../../releases) page:
 
 ```powershell
 # Clone the repository
-git clone https://github.com/yourusername/FlipMD.git
+git clone https://github.com/IanSimon23/FlipMD.git
 cd FlipMD
 
 # Install dependencies
