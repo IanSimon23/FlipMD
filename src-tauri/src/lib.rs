@@ -1,5 +1,9 @@
-use tauri::{Emitter, Manager};
+use std::sync::Mutex;
+use tauri::Manager;
 use tauri_plugin_cli::CliExt;
+
+// Store the initial file path passed via CLI
+struct InitialFile(Mutex<Option<String>>);
 
 #[cfg(windows)]
 mod file_association {
@@ -119,16 +123,23 @@ fn unregister_file_association() -> Result<String, String> {
     }
 }
 
+#[tauri::command]
+fn get_initial_file(state: tauri::State<InitialFile>) -> Option<String> {
+    state.0.lock().unwrap().take()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_cli::init())
+        .manage(InitialFile(Mutex::new(None)))
         .invoke_handler(tauri::generate_handler![
             register_file_association,
             is_file_association_registered,
-            unregister_file_association
+            unregister_file_association,
+            get_initial_file
         ])
         .setup(|app| {
             if cfg!(debug_assertions) {
@@ -144,10 +155,9 @@ pub fn run() {
                 Ok(matches) => {
                     if let Some(file_arg) = matches.args.get("file") {
                         if let Some(path) = file_arg.value.as_str() {
-                            // Emit event to frontend with the file path
-                            if let Some(window) = app.get_webview_window("main") {
-                                let _ = window.emit("open-file", path.to_string());
-                            }
+                            // Store the file path for the frontend to retrieve
+                            let state = app.state::<InitialFile>();
+                            *state.0.lock().unwrap() = Some(path.to_string());
                         }
                     }
                 }

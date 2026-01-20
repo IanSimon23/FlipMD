@@ -1,7 +1,7 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { readTextFile, writeTextFile } from '@tauri-apps/plugin-fs';
-import { listen } from '@tauri-apps/api/event';
+import { invoke } from '@tauri-apps/api/core';
 import type { FileState } from '../types';
 import { initialFileState } from '../types';
 
@@ -79,21 +79,34 @@ export function useFileOperations() {
     setFileState(initialFileState);
   }, [fileState.isDirty]);
 
-  // Listen for file open events from CLI
+  // Check for initial file passed via CLI on mount
+  const initialFileChecked = useRef(false);
   useEffect(() => {
-    // Only set up listener if running in Tauri context
+    if (initialFileChecked.current) return;
+    initialFileChecked.current = true;
+
+    // Only check if running in Tauri context
     if (!('__TAURI_INTERNALS__' in window)) {
       return;
     }
 
-    const unlisten = listen<string>('open-file', (event) => {
-      openFile(event.payload);
+    invoke<string | null>('get_initial_file').then((filePath) => {
+      if (filePath) {
+        readTextFile(filePath).then((content) => {
+          setFileState({
+            path: filePath,
+            content,
+            originalContent: content,
+            isDirty: false,
+          });
+        }).catch((err) => {
+          console.error('Failed to open initial file:', err);
+        });
+      }
+    }).catch((err) => {
+      console.error('Failed to get initial file:', err);
     });
-
-    return () => {
-      unlisten.then(fn => fn());
-    };
-  }, [openFile]);
+  }, []);
 
   return {
     fileState,

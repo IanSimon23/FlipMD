@@ -83,6 +83,19 @@
       "timestamp": "2026-01-20T16:55:31.815Z",
       "type": "win",
       "content": "Windows file association - set FlipMD as default .md handler via registry"
+    },
+    {
+      "id": "c8a30c58-75dd-4c2a-a3e6-e9f5da0aaf30",
+      "timestamp": "2026-01-20T16:56:23.422Z",
+      "type": "commit",
+      "message": "Add Windows file association to set FlipMD as default .md handler",
+      "gitHash": "1f498721fc78d6a923fd7a4cba3e2aeb136bc1ba"
+    },
+    {
+      "id": "b2a6a91a-e87b-431f-83ef-c58429919968",
+      "timestamp": "2026-01-20T17:55:56.297Z",
+      "type": "win",
+      "content": "Double-click .md files now opens them in FlipMD correctly"
     }
   ]
 }
