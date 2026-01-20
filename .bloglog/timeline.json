@@ -57,6 +57,19 @@
       "timestamp": "2026-01-20T16:44:40.564Z",
       "type": "win",
       "content": "CodeMirror integrated - line numbers, syntax highlighting, search, undo/redo"
+    },
+    {
+      "id": "f71f0ebf-4d4b-4f53-b1f1-702eb502ed59",
+      "timestamp": "2026-01-20T16:44:57.083Z",
+      "type": "commit",
+      "message": "Integrate CodeMirror editor with line numbers and markdown syntax highlighting",
+      "gitHash": "872c999cf87568b054960598d2e8ff83e7b86b2f"
+    },
+    {
+      "id": "cb1e74d8-0eed-4f93-9e0e-e5bf53f6b9aa",
+      "timestamp": "2026-01-20T16:49:08.954Z",
+      "type": "win",
+      "content": "Scroll sync working - editor and preview scroll together in split view"
     }
   ]
 }

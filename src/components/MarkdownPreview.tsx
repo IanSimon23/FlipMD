@@ -1,19 +1,30 @@
-import { useMemo } from 'react';
+import { useMemo, forwardRef } from 'react';
 import { marked } from 'marked';
 
 interface MarkdownPreviewProps {
   content: string;
+  onScroll?: (element: HTMLElement) => void;
 }
 
-export function MarkdownPreview({ content }: MarkdownPreviewProps) {
-  const html = useMemo(() => {
-    return marked.parse(content, { async: false }) as string;
-  }, [content]);
+export const MarkdownPreview = forwardRef<HTMLDivElement, MarkdownPreviewProps>(
+  function MarkdownPreview({ content, onScroll }, ref) {
+    const html = useMemo(() => {
+      return marked.parse(content, { async: false }) as string;
+    }, [content]);
 
-  return (
-    <div
-      className="preview"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-}
+    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+      if (onScroll) {
+        onScroll(e.currentTarget);
+      }
+    };
+
+    return (
+      <div
+        ref={ref}
+        className="preview"
+        dangerouslySetInnerHTML={{ __html: html }}
+        onScroll={handleScroll}
+      />
+    );
+  }
+);

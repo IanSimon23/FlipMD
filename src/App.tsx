@@ -1,7 +1,9 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useFileOperations } from './hooks/useFileOperations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { useScrollSync } from './hooks/useScrollSync';
 import { Editor } from './components/Editor';
+import type { EditorHandle } from './components/Editor';
 import { MarkdownPreview } from './components/MarkdownPreview';
 import type { ViewMode } from './types';
 import './App.css';
@@ -10,6 +12,10 @@ function App() {
   const { fileState, updateContent, openFile, saveFile, newFile } = useFileOperations();
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [autoSave, setAutoSave] = useState(true);
+
+  const editorRef = useRef<EditorHandle>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const { syncScroll } = useScrollSync();
 
   const cycleViewMode = useCallback(() => {
     setViewMode(prev => {
@@ -37,6 +43,18 @@ function App() {
     onNew: newFile,
     onToggleView: cycleViewMode,
   });
+
+  const handleEditorScroll = useCallback((scroller: HTMLElement) => {
+    if (viewMode === 'split') {
+      syncScroll(scroller, previewRef.current);
+    }
+  }, [viewMode, syncScroll]);
+
+  const handlePreviewScroll = useCallback((element: HTMLElement) => {
+    if (viewMode === 'split') {
+      syncScroll(element, editorRef.current?.getScroller() ?? null);
+    }
+  }, [viewMode, syncScroll]);
 
   const fileName = fileState.path
     ? fileState.path.split(/[/\\]/).pop()
@@ -90,12 +108,18 @@ function App() {
       <div className={`content ${viewMode}`}>
         {showEditor && (
           <Editor
+            ref={editorRef}
             content={fileState.content}
             onChange={updateContent}
+            onScroll={handleEditorScroll}
           />
         )}
         {showPreview && (
-          <MarkdownPreview content={fileState.content} />
+          <MarkdownPreview
+            ref={previewRef}
+            content={fileState.content}
+            onScroll={handlePreviewScroll}
+          />
         )}
       </div>
     </div>
