@@ -117,6 +117,19 @@
       "type": "commit",
       "message": "Update README with correct GitHub URL",
       "gitHash": "02ff199806a8e14dbdc7b9a4f59596feccef7c93"
+    },
+    {
+      "id": "f8eb083b-84fc-4347-94ad-22ebef94cbed",
+      "timestamp": "2026-01-20T18:06:10.485Z",
+      "type": "commit",
+      "message": "Rename package from 'app' to 'flipmd' for correct executable name",
+      "gitHash": "5db3467c824c9e7f6db18d9413227645055739ac"
+    },
+    {
+      "id": "720a1e78-04e3-4b44-8dab-0925aaa30c41",
+      "timestamp": "2026-01-20T18:07:39.213Z",
+      "type": "win",
+      "content": "FlipMD MVP shipped to GitHub!"
     }
   ]
 }
