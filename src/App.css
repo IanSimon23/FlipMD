@@ -80,6 +80,12 @@
   cursor: pointer;
 }
 
+.file-assoc-active {
+  background: #28a745 !important;
+  color: white !important;
+  border-color: #28a745 !important;
+}
+
 .file-name {
   margin-left: auto;
   font-size: 14px;

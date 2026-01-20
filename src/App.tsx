@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { useFileOperations } from './hooks/useFileOperations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useScrollSync } from './hooks/useScrollSync';
+import { useFileAssociation } from './hooks/useFileAssociation';
 import { Editor } from './components/Editor';
 import type { EditorHandle } from './components/Editor';
 import { MarkdownPreview } from './components/MarkdownPreview';
@@ -12,10 +13,18 @@ function App() {
   const { fileState, updateContent, openFile, saveFile, newFile } = useFileOperations();
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [autoSave, setAutoSave] = useState(true);
+  const { isRegistered, isLoading, register, unregister } = useFileAssociation();
 
   const editorRef = useRef<EditorHandle>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const { syncScroll } = useScrollSync();
+
+  const handleFileAssociationToggle = useCallback(async () => {
+    const result = isRegistered ? await unregister() : await register();
+    if (!result.success) {
+      alert(result.message);
+    }
+  }, [isRegistered, register, unregister]);
 
   const cycleViewMode = useCallback(() => {
     setViewMode(prev => {
@@ -103,6 +112,14 @@ function App() {
           />
           Auto-save
         </label>
+        <button
+          onClick={handleFileAssociationToggle}
+          disabled={isLoading}
+          className={isRegistered ? 'file-assoc-active' : ''}
+          title={isRegistered ? 'Click to unregister as default .md handler' : 'Set as default .md file handler'}
+        >
+          {isLoading ? '...' : isRegistered ? 'Default app' : 'Set as default'}
+        </button>
         <span className="file-name">{title}</span>
       </div>
       <div className={`content ${viewMode}`}>

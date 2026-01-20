@@ -70,6 +70,19 @@
       "timestamp": "2026-01-20T16:49:08.954Z",
       "type": "win",
       "content": "Scroll sync working - editor and preview scroll together in split view"
+    },
+    {
+      "id": "dd86ee20-d53a-479d-89ed-48badb9a849d",
+      "timestamp": "2026-01-20T16:49:23.671Z",
+      "type": "commit",
+      "message": "Add bi-directional scroll sync between editor and preview in split view",
+      "gitHash": "ebcd999b6c6a7d640082f0f495d7c30658a466a8"
+    },
+    {
+      "id": "35c08e98-c1fa-4f70-b18b-3f312d8df5b3",
+      "timestamp": "2026-01-20T16:55:31.815Z",
+      "type": "win",
+      "content": "Windows file association - set FlipMD as default .md handler via registry"
     }
   ]
 }
